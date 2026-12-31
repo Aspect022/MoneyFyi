@@ -29,7 +29,7 @@ interface DashboardLayoutProps {
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Transactions', href: '/transactions', icon: FileText },
-  { name: 'Upload', href: '/upload', icon: Upload },
+  { name: 'Check a statement', href: '/upload', icon: Upload },
   { name: 'Reports', href: '/reports', icon: FileText },
   { name: 'Settings', href: '/settings', icon: Settings },
 ]

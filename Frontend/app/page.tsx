@@ -29,15 +29,17 @@ export default function LandingPage() {
               </p>
               
               <div className="flex flex-wrap items-center gap-4">
-                <Link href="/auth/login">
+                <Link href="/upload">
                   <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 text-base">
-                    Get Started — It's Free
+                    Check a statement
                     <ChevronRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
-                <Button size="lg" variant="outline" className="text-base border-border">
-                  <Play className="mr-2 h-5 w-5" />
-                  Watch Demo
+                <Button size="lg" variant="outline" className="text-base border-border" asChild>
+                  <a href="https://jayeshrl.vercel.app/projects?project=moneyfyi">
+                    <Play className="mr-2 h-5 w-5" />
+                    Watch the demo
+                  </a>
                 </Button>
               </div>
               

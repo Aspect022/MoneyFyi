@@ -31,7 +31,7 @@ const complianceData: ComplianceItem[] = [
     icon: <Percent className="h-5 w-5" />,
     status: 'matched',
     statusText: '✓ All matched',
-    statusColor: 'text-[--success-green]',
+    statusColor: 'text-success-green',
   },
   {
     id: '3',
@@ -77,7 +77,7 @@ export function ComplianceStatusCard() {
                     <div className="flex items-center gap-2">
                       {item.status === 'matched' && (
                         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-green-100 dark:bg-green-950">
-                          <span className="text-sm text-[--success-green]">✓</span>
+                          <span className="text-sm text-success-green">✓</span>
                         </div>
                       )}
                       {item.issueCount && (

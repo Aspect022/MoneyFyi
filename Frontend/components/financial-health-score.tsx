@@ -17,7 +17,7 @@ const indicators: HealthIndicator[] = [
 
 export function FinancialHealthScore() {
   const score = 72
-  const scoreColor = score > 70 ? 'text-[--success-green]' : score >= 40 ? 'text-yellow-600' : 'text-red-600'
+  const scoreColor = score > 70 ? 'text-success-green' : score >= 40 ? 'text-yellow-600' : 'text-red-600'
   const strokeColor = score > 70 ? '#0F8F6E' : score >= 40 ? '#F59E0B' : '#EF4444'
   
   // Calculate circle parameters
@@ -81,8 +81,8 @@ export function FinancialHealthScore() {
               <div className="flex items-center gap-2">
                 {indicator.status === 'good' && (
                   <>
-                    <CheckCircle className="h-4 w-4 text-[--success-green]" />
-                    <span className="text-sm font-medium text-[--success-green]">Good</span>
+                    <CheckCircle className="h-4 w-4 text-success-green" />
+                    <span className="text-sm font-medium text-success-green">Good</span>
                   </>
                 )}
                 {indicator.status === 'medium' && (

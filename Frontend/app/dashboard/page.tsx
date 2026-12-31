@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -31,6 +32,14 @@ export default function DashboardPage() {
           </SelectContent>
         </Select>
       </div>
+
+      <p className="rounded-lg bg-primary/10 px-4 py-3 text-sm text-foreground">
+        This dashboard shows sample data.{' '}
+        <Link href="/upload" className="font-semibold text-primary underline underline-offset-4">
+          Check your own bank statement
+        </Link>{' '}
+        to see real results.
+      </p>
 
       {/* Urgent Alerts Section */}
       <div>

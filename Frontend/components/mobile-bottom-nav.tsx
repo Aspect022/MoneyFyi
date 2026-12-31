@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge'
 
 const navigation = [
   { name: 'Home', href: '/dashboard', icon: Home },
-  { name: 'Upload', href: '/upload', icon: Upload },
+  { name: 'Check', href: '/upload', icon: Upload },
   { name: 'Reports', href: '/reports', icon: FileText },
   { name: 'Alerts', href: '/dashboard', icon: Bell, badge: 3 },
   { name: 'More', href: '/settings', icon: MoreHorizontal },

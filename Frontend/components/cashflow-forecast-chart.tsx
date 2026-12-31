@@ -52,7 +52,7 @@ const generateForecastData = (days: number): DataPoint[] => {
     } else if (i === 15) {
       balance = 78500 // Peak
     } else {
-      balance = 50000 + Math.sin(i / 10) * 15000 + Math.random() * 8000
+      balance = 50000 + Math.sin(i / 10) * 15000 + ((i * 7919) % 8000)
     }
     
     balance = Math.round(balance)
