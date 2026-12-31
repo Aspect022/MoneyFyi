@@ -82,7 +82,7 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
-      <body className="font-sans antialiased pb-safe">
+      <body className="font-sans antialiased">
         <ThemeProvider defaultTheme="light" storageKey="moneyfyi-theme">
           {children}
           <MobileBottomNav />

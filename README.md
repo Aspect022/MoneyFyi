@@ -14,6 +14,22 @@
 
 ---
 
+[![Watch the demo](Docs/cover.webp)](https://jayeshrl.vercel.app/projects?project=moneyfyi)
+
+**[Watch the one-minute demo](https://jayeshrl.vercel.app/projects?project=moneyfyi)** or **[check a statement yourself](https://money-fyi.vercel.app/upload)**.
+
+## What works today
+
+| Part | State |
+| --- | --- |
+| **Check a statement** (`/upload`) | Works. Reads a bank CSV in the browser and uploads nothing. Finds repeated, split, unusual and large first payments, gaps in the balance, and rent or fees where TDS may apply. Forecasts the balance for 30 days. |
+| **Dashboard, transactions, reports** | Design with sample data. |
+| **Backend** (`Backend/`) | FastAPI and rule-based agents. Runs locally and is not connected to the live site. |
+
+The rules are in `Frontend/lib/statement/analyze.ts`. Test them with `node --test lib/statement/analyze.test.mjs` in `Frontend/`.
+
+---
+
 ## 📋 Overview
 
 **MoneyFyi** is an AI-driven financial intelligence dashboard that analyzes uploaded bank statements, invoices, and UPI data to detect fraud, identify compliance risks, and predict cashflow issues for Indian SMEs.
