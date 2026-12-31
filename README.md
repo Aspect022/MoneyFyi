@@ -159,8 +159,8 @@ An AI-powered multi-agent system that autonomously:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/moneyfyi.git
-   cd moneyfyi/Frontend
+   git clone https://github.com/Aspect022/MoneyFyi.git
+   cd MoneyFyi/Frontend
    ```
 
 2. **Install dependencies**
