@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
@@ -12,15 +11,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "MoneyFyi - AI-Powered Financial Intelligence",
+  title: "MoneyFyi - Find the payment you made twice",
   description:
-    "AI-powered financial intelligence dashboard for Indian SMEs. Analyze bank statements, invoices, and UPI transactions to detect fraud, compliance risks, and cashflow issues.",
-  generator: "v0.app",
+    "Checks a small business's bank statement in the browser: payments made twice, unusual amounts, and the day money may run short. Nothing is uploaded.",
   keywords: [
     "fintech",
-    "AI",
-    "financial intelligence",
-    "SME",
+    "bank statement",
+    "small business",
     "India",
     "fraud detection",
     "cashflow",
@@ -40,9 +37,9 @@ export const metadata: Metadata = {
     apple: "/logo-192.png",
   },
   openGraph: {
-    title: "MoneyFyi - AI-Powered Financial Intelligence",
+    title: "MoneyFyi - Find the payment you made twice",
     description:
-      "AI-powered financial intelligence dashboard for Indian SMEs. Analyze bank statements, invoices, and UPI transactions to detect fraud, compliance risks, and cashflow issues.",
+      "Checks a small business's bank statement in the browser: payments made twice, unusual amounts, and the day money may run short. Nothing is uploaded.",
     images: [
       {
         url: "/logo.png",
@@ -54,8 +51,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MoneyFyi - AI-Powered Financial Intelligence",
-    description: "AI-powered financial intelligence dashboard for Indian SMEs.",
+    title: "MoneyFyi - Find the payment you made twice",
+    description: "Checks a small business's bank statement in the browser: payments made twice, unusual amounts, and the day money may run short. Nothing is uploaded.",
     images: ["/logo.png"],
   },
 };
@@ -85,7 +82,6 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <ThemeProvider defaultTheme="light" storageKey="moneyfyi-theme">
           {children}
-          <MobileBottomNav />
         </ThemeProvider>
         <Analytics />
       </body>

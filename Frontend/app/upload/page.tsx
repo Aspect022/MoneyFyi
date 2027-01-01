@@ -5,7 +5,8 @@ import { useDropzone } from 'react-dropzone'
 import { AlertTriangle, CheckCircle2, FileUp, Lock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { BalanceChart } from '@/components/statement/balance-chart'
+import { FindingStep } from '@/components/statement/finding-step'
+import { Forecast } from '@/components/statement/forecast'
 import { StatementRows } from '@/components/statement/statement-rows'
 import { analyze, readStatement, rupees, shortDate, type Finding, type Report } from '@/lib/statement/analyze'
 import { cn } from '@/lib/utils'
@@ -21,15 +22,17 @@ export default function CheckStatementPage() {
   const [name, setName] = useState('')
   const [problem, setProblem] = useState('')
   const [chosen, setChosen] = useState<Finding | null>(null)
+  const [count, setCount] = useState(0)
 
   const read = (text: string, label: string) => {
     try {
       const next = analyze(readStatement(text))
       setReport(next)
+      setCount((n) => n + 1)
       setChosen(next.findings.find((f) => f.rows.length) ?? null)
       setName(label)
       setProblem('')
-      document.querySelector('main')?.scrollTo({ top: 0 })
+      window.scrollTo({ top: 0 })
     } catch (e) {
       setProblem(e instanceof Error ? e.message : 'We could not read this file.')
     }
@@ -88,7 +91,7 @@ export default function CheckStatementPage() {
       )}
 
       {report ? (
-        <Results report={report} chosen={chosen} choose={setChosen} />
+        <Results key={count} report={report} chosen={chosen} choose={setChosen} />
       ) : (
         <Card
           className={cn(
@@ -123,16 +126,15 @@ function Results({ report, chosen, choose }: { report: Report; chosen: Finding |
   const chart = useRef<HTMLElement>(null)
   const table = useRef<HTMLElement>(null)
   const marked = useMemo(() => new Set(chosen?.rows ?? []), [chosen])
+  const [done, setDone] = useState<string[]>([])
   const { findings, lowest } = report
+  const left = findings.length - done.length
 
   const open = (f: Finding) => {
     choose(f)
     // On phones the rows are below the list.
     const part = f.kind === 'cash' ? chart.current : window.innerWidth < 1024 ? table.current : null
-    const page = part?.closest('main')
-    // Only the page area scrolls, so the top bar stays in place.
-    if (part && page)
-      page.scrollBy({ top: part.getBoundingClientRect().top - page.getBoundingClientRect().top - 16, behavior: 'smooth' })
+    part?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -140,42 +142,52 @@ function Results({ report, chosen, choose }: { report: Report; chosen: Finding |
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="found">
           <h2 id="found" className="mb-3 text-lg font-semibold">
-            {findings.length
-              ? `${findings.length} ${findings.length === 1 ? 'thing' : 'things'} to check`
-              : 'Nothing looks wrong'}
+            {!findings.length
+              ? 'Nothing looks wrong'
+              : left
+                ? `${left} ${left === 1 ? 'thing' : 'things'} to check`
+                : 'Everything is checked'}
           </h2>
           {findings.length ? (
             <ul className="space-y-2">
               {findings.map((f) => {
                 const on = chosen?.id === f.id
                 const level = LEVEL[f.level]
+                const checked = done.includes(f.id)
                 return (
-                  <li key={f.id}>
+                  <li
+                    key={f.id}
+                    className={cn(
+                      'rounded-lg border bg-card transition-colors hover:border-primary',
+                      on && 'border-primary ring-1 ring-primary',
+                    )}
+                  >
                     <button
                       onClick={() => open(f)}
                       aria-expanded={on}
-                      className={cn(
-                        'w-full rounded-lg border bg-card p-4 text-left transition-colors hover:border-primary',
-                        on && 'border-primary ring-1 ring-primary',
-                      )}
+                      className="w-full rounded-lg p-4 text-left"
                     >
                       <span className="flex items-baseline justify-between gap-4">
-                        <span className="font-semibold">{f.title}</span>
+                        <span className={cn('font-semibold', checked && 'font-normal text-muted-foreground line-through')}>
+                          {f.title}
+                        </span>
                         {f.kind !== 'cash' && (
                           <span className="shrink-0 font-mono text-sm tabular-nums">{rupees(f.amount)}</span>
                         )}
                       </span>
-                      <span className={cn('mt-1 flex items-center gap-2 text-sm font-medium', level.text)}>
-                        <span className={cn('h-2 w-2 rounded-full', level.dot)} />
-                        {level.label}
+                      <span className={cn('mt-1 flex items-center gap-2 text-sm font-medium', checked ? 'text-primary' : level.text)}>
+                        <span className={cn('h-2 w-2 rounded-full', checked ? 'bg-primary' : level.dot)} />
+                        {checked ? 'Checked' : level.label}
                       </span>
-                      {on && (
-                        <span className="mt-3 block space-y-2 text-sm">
-                          <span className="block text-muted-foreground">{f.why}</span>
-                          <span className="block font-medium">{f.todo}</span>
-                        </span>
-                      )}
                     </button>
+                    {on && (
+                      <FindingStep
+                        finding={f}
+                        report={report}
+                        done={checked}
+                        toggle={() => setDone(checked ? done.filter((id) => id !== f.id) : [...done, f.id])}
+                      />
+                    )}
                   </li>
                 )
               })}
@@ -188,7 +200,7 @@ function Results({ report, chosen, choose }: { report: Report; chosen: Finding |
           )}
         </section>
 
-        <section ref={table} aria-labelledby="rows">
+        <section ref={table} className="scroll-mt-20" aria-labelledby="rows">
           <h2 id="rows" className="mb-3 text-lg font-semibold">
             In the statement
           </h2>
@@ -197,15 +209,11 @@ function Results({ report, chosen, choose }: { report: Report; chosen: Finding |
       </div>
 
       {report.days.length > 0 && lowest && (
-        <section ref={chart} aria-labelledby="ahead">
-          <h2 id="ahead" className="text-lg font-semibold">
+        <section ref={chart} className="scroll-mt-20" aria-labelledby="ahead">
+          <h2 id="ahead" className="mb-1 text-lg font-semibold">
             The next 30 days
           </h2>
-          <p className="mb-4 mt-1 max-w-2xl text-sm text-muted-foreground">
-            Based on your monthly bills and the pace of everything else. The lowest point is {rupees(lowest.balance)} on{' '}
-            {shortDate(lowest.date)}. New orders and late payments will change this.
-          </p>
-          <BalanceChart report={report} />
+          <Forecast report={report} />
         </section>
       )}
 

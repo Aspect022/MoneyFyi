@@ -20,6 +20,8 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { NotificationDropdown } from './notification-dropdown'
+import { DesignStrip } from '@/components/site/design-strip'
+import { MobileBottomNav } from '@/components/mobile-bottom-nav'
 import { ThemeToggle } from '@/components/theme-toggle'
 
 interface DashboardLayoutProps {
@@ -117,6 +119,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col overflow-hidden">
+        <DesignStrip />
         {/* Top Navbar */}
         <header className="flex h-14 items-center justify-between border-b border-border bg-card px-3 shadow-sm md:h-16 md:px-4 lg:px-6">
           {/* Left: Mobile Menu + Search */}
@@ -213,6 +216,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           </div>
         </main>
       </div>
+      <MobileBottomNav />
     </div>
   )
 }

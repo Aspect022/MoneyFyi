@@ -6,7 +6,7 @@ import { rupees, shortDate, type Report } from '@/lib/statement/analyze'
 const compact = (n: number) => {
   const size = Math.abs(n)
   const text =
-    size >= 100_000 ? `${+(size / 100_000).toFixed(1)}L` : size >= 1000 ? `${Math.round(size / 1000)}K` : `${size}`
+    size >= 100_000 ? `${+(size / 100_000).toFixed(2)}L` : size >= 1000 ? `${Math.round(size / 1000)}K` : `${size}`
   return `${n < 0 ? '-' : ''}₹${text}`
 }
 
@@ -88,8 +88,12 @@ export function BalanceChart({ report }: { report: Report }) {
             strokeWidth={2}
             label={{
               value: `${rupees(lowest.balance)} on ${shortDate(lowest.date)}`,
-              position: lowest.balance < 0 ? 'bottom' : 'top',
-              offset: 12,
+              position: 'bottom',
+              offset: 10,
+              // An outline in the card's colour, so lines never run through the text.
+              stroke: 'hsl(var(--card))',
+              strokeWidth: 4,
+              paintOrder: 'stroke',
               fontSize: 13,
               fontWeight: 600,
               fill: 'hsl(var(--foreground))',

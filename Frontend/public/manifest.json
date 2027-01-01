@@ -1,8 +1,8 @@
 {
-  "name": "MoneyFyi - AI CFO",
+  "name": "MoneyFyi",
   "short_name": "MoneyFyi",
-  "description": "AI-powered financial intelligence for SMEs",
-  "start_url": "/dashboard",
+  "description": "Checks a bank statement in the browser",
+  "start_url": "/upload",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0F8F6E",
