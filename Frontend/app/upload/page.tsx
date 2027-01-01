@@ -200,7 +200,7 @@ function Results({ report, chosen, choose }: { report: Report; chosen: Finding |
           )}
         </section>
 
-        <section ref={table} className="scroll-mt-20" aria-labelledby="rows">
+        <section ref={table} className="scroll-mt-20 lg:sticky lg:top-20 lg:self-start" aria-labelledby="rows">
           <h2 id="rows" className="mb-3 text-lg font-semibold">
             In the statement
           </h2>
